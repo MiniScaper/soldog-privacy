@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Back to Soldog Post Tool</title>
+</head>
+<body>
+<p id="msg">Taking you back to Soldog Post Tool on your computer...</p>
+<script>
+  // Facebook can only send its sign-in answer to an https page. This page hands it straight to the post tool
+  // running on this same computer. It keeps nothing and sends nothing anywhere else.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get("state") && (q.get("code") || q.get("error"))) {
+      location.replace("http://localhost:8787/callback" + location.search);
+    } else {
+      document.getElementById("msg").textContent = "Nothing to do here. Go back to Soldog Post Tool and click Connect.";
+    }
+  })();
+</script>
+</body>
+</html>
